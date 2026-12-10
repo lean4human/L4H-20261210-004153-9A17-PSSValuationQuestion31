@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When A is empty, a word cannot be supplied because w 0 would be an element of A. An inhabited alphabet admits constant infinite words.",
+      "clause": "domain",
+      "conclusion": "The target asks whether each word on each such alphabet admits a valuation with the stated equality at every length.",
+      "definitions": "The pair A : Type and [Fintype A] represents a finite alphabet, and w : ℕ → A gives one letter at each nonnegative index.",
+      "dependencies": "The target uses the finite type instance to enumerate possible factors and uses zero-based natural numbers to index the word.",
+      "hypotheses": "The existence of the supplied word is the only inhabitance needed for A. The statement imposes no order, automaticity, or balancedness condition.",
+      "nonvacuity": "For example there are infinite words on the three-letter alphabet Fin 3, so the range of the universal statement contains actual words.",
+      "quantifiers": "The target first quantifies over each finite alphabet A and then over each infinite word w on A before choosing a valuation.",
+      "scope_and_credit": "The finite alphabet and zero-based infinite sequence are from §2, p. 3. The wording under review is the authors' Question 31, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the only candidate is the empty function and is realized at start 0. At n > 0, start 0 still yields a factor.",
+      "clause": "factors",
+      "conclusion": "The filtered set enumerates the distinct contiguous factors in L_n(w) and supplies the same domain to both complexity counts.",
+      "definitions": "A factor is the function k ↦ w (i + k) on Fin n. The finite filter retains exactly the words realized at a start i.",
+      "dependencies": "Fin n and natural addition model the offsets, while Finset.univ.filter uses the Fintype instance to select realized factors.",
+      "hypotheses": "Each start belongs to the one-sided word and each offset is less than n. Finiteness of the alphabet gives the finite space of candidates.",
+      "nonvacuity": "Every admitted infinite word has a factor of each natural length. Repeated occurrences share one element of the factor finset.",
+      "quantifiers": "The definition takes each natural length n and includes a candidate precisely when some natural start i yields that factor.",
+      "scope_and_credit": "The introduction, p. 1, and §2, p. 3, define L_n(w) using contiguous subblocks, including the empty word at n = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor has the zero count vector, giving abelian complexity one at length zero. Unused letters have zero coordinates.",
+      "clause": "abelian",
+      "conclusion": "The cardinality of the finite image is the number of permutation classes because two finite words are permutations exactly when all letter counts agree.",
+      "definitions": "List.ofFn u lists the factor in order, u.count a counts the occurrences of a, and the image finset deduplicates complete vectors.",
+      "dependencies": "PSSValuation.parikhSet uses the realized factor set, List.ofFn and List.count. Its .card implements the required quotient count.",
+      "hypotheses": "The counts are on the original finite alphabet A. The abelian complexity therefore depends on the symbols of w and its length parameter.",
+      "nonvacuity": "At length one, each occurring letter gives a separate unit vector. The count records the number of letters actually occurring in the word.",
+      "quantifiers": "For each word and length, the finite image collects the vector of counts over all a ∈ A for each factor in L_n(w).",
+      "scope_and_credit": "Abelian equivalence is defined in the introduction, pp. 1–2. The Parikh coordinates and their meaning appear in §2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero map is a permitted candidate. It gives additive complexity one at every length for any supplied infinite word.",
+      "clause": "valuation",
+      "conclusion": "The question asks for some valuation satisfying the lengthwise equality. It therefore allows the valuation to depend on the given word.",
+      "definitions": "A valuation assigns a natural number to every original letter. The Lean type A → ℕ gives precisely this family of maps.",
+      "dependencies": "Only the finite letter type and natural numbers enter the valuation type. The weighted factor sum consumes this very same map at each length.",
+      "hypotheses": "Zero and repeated weights are permitted by the domain of the existential. Equal complexity can impose separation on a successful map.",
+      "nonvacuity": "For a constant infinite word, all lengths have a single factor, so the zero valuation witnesses equality for that word.",
+      "quantifiers": "The existential binder for v follows A and w and precedes the universal binder on n, so one map is tested across all lengths.",
+      "scope_and_credit": "The paragraph immediately preceding Question 31 on p. 15 defines a valuation as v : A → ℕ. The examples in §5 also use zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty list has sum zero, so the additive complexity is one. Repeated weights participate normally in the sum.",
+      "clause": "additive",
+      "conclusion": "The .card of the image under the weighted sum is the number of additive equivalence classes after evaluating the letters using v.",
+      "definitions": "The sum of the mapped factor list equals the displayed sum of v(a) times the letter count, taken over all original letters.",
+      "dependencies": "PSSValuation.sumSet maps List.ofFn of every factor by v and takes the list sum. Grouping the terms by letter gives the count formula.",
+      "hypotheses": "All factors being compared have the same length. Under Definition 1, their additive equivalence is determined by equality of the weighted sums.",
+      "nonvacuity": "Start 0 supplies a factor for every n, giving at least one sum. Distinct factors with equal sum contribute a single finset element.",
+      "quantifiers": "For fixed w, v and n, each member of the factor set contributes one natural sum. The cardinality counts each distinct sum once.",
+      "scope_and_credit": "Definitions 1 and 3 on p. 2 count fixed-length factors by their total letter weight, and §5 on p. 15 supplies the general map v.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at n = 0 is automatic because each side counts a singleton. Including zero therefore also recovers the positive-length reading.",
+      "clause": "equality",
+      "conclusion": "The frozen proposition asserts affirmative equality at every length. A disproof must furnish the negation of that same closed affirmative assertion.",
+      "definitions": "The two sides count weighted sums and original-letter Parikh vectors, respectively, built from the same contiguous length-n factors.",
+      "dependencies": "The equality compares the two finite-image cardinalities defined in Target.lean. The separately cited upstream result has type ¬ claim.",
+      "hypotheses": "For this general question the only underlying data are a finite alphabet and a one-sided infinite word. The chosen map has codomain ℕ.",
+      "nonvacuity": "The positive-length part can constrain the valuation. At length one, for example, equality requires distinct weights on the occurring letters.",
+      "quantifiers": "The target is ∀ A, ∀ w, ∃ v, ∀ n with the finite type instance on A. The order agrees with choosing one valuation for a given sequence.",
+      "scope_and_credit": "Question 31 is due to Popoli, Shallit and Stipulanti. Theorems 32 and 33 cover a specific Thue–Morse family and C-balanced words. The cited general refutation belongs to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the word supplies its first letter, while the zero-length factor is empty and gives cardinality one on both sides.",
+      "clause": "assumptions",
+      "conclusion": "The assumptions give the same equality obligation as the question and specify how the types, indexing and position of the existential binder are read.",
+      "definitions": "The original letter type stays fixed in PSSValuation.parikh and PSSValuation.parikhSet. The map v is used only for the numerical evaluation.",
+      "dependencies": "The types ℕ → A and A → ℕ encode the indexing and weights. The separate finite images of the factor set implement the two counts.",
+      "hypotheses": "The target admits zero and equal weights in the candidate map and uses the original symbols when computing the abelian side.",
+      "nonvacuity": "Every natural letter assignment is a candidate. An actual equality witness is still required for the word and all its lengths.",
+      "quantifiers": "Finiteness is quantified through an instance on A. Indexing and factor lengths use naturals, with the choice of v outside the binder for all lengths.",
+      "scope_and_credit": "The zero-based and original-symbol conventions follow §2, p. 3. The valuation and common fit for the complexity functions follow §5, p. 15.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad2c60d109268b40b3dbdddb2918f0813d899382f54bd16cec1f16fc7f776e82",
+  "repository": "lean4human/L4H-20261210-004153-9A17-PSSValuationQuestion31",
+  "reviewer_operation": "site-review-E1H0LZ0YQLWVAzMPOqUC-By3kns9Mj7h1fg9em5NLcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript's statement and assumptions agree with arXiv:2410.02409v1, pp. 1–3 and §5, p. 15. The source clauses cover the alphabet and word, realized contiguous factors, original-letter counts, natural valuation, weighted sums and equality for the entire complexity function. The target fixes one valuation after the word is given and before any length is chosen, with the empty-factor value accounted for. Theorems 32 and 33 are credited for their respective special cases. The fixed TrureTuring result is credited for the general disproof.",
+  "source_digest": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4",
+  "target_id": "proposition"
+}
