@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a finite alphabet and let $w:\\mathbb{N}\\to A$ be a one-sided infinite word.",
+      "id": "domain",
+      "lean_fragment": "∀ (A : Type) [Fintype A] (w : ℕ → A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, let $L_n(w)$ be the set of all contiguous length-$n$ factors of $w$.",
+      "id": "factors",
+      "lean_fragment": "Finset.univ.filter fun w => exists i, w = PSSValuation.wordFactor x n i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The abelian complexity $\\rho_w^{\\mathrm{ab}}(n)$ is the number of distinct Parikh vectors $(|u|_a)_{a\\in A}$ of factors $u\\in L_n(w)$, where $|u|_a$ counts occurrences of the letter $a$.",
+      "id": "abelian",
+      "lean_fragment": "(PSSValuation.parikhSet w n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A valuation is a map $v:A\\to\\mathbb{N}$.",
+      "id": "valuation",
+      "lean_fragment": "∃ v : A → ℕ, ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the additive complexity under $v$ by\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\left|\\left\\{\\sum_{a\\in A}v(a)|u|_a:u\\in L_n(w)\\right\\}\\right|.$$",
+      "id": "additive",
+      "lean_fragment": "(PSSValuation.sumSet w v n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every finite alphabet $A$ and every such word $w$, there exists a valuation $v:A\\to\\mathbb{N}$ satisfying\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\rho_w^{\\mathrm{ab}}(n)\\qquad\\text{for every }n\\ge 0?$$",
+      "id": "equality",
+      "lean_fragment": "  ∀ (A : Type) [Fintype A] (w : ℕ → A),\n    ∃ v : A → ℕ, ∀ n : ℕ,\n      PSSValuation.additiveComplexity w v n = PSSValuation.abelianComplexity w n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabet is finite and the word is indexed from zero. The valuation may take zero and may assign the same value to different letters. The Parikh vectors count the original letters in $A$. One valuation must work for all factor lengths.",
+      "id": "assumptions",
+      "lean_fragment": "  ∀ (A : Type) [Fintype A] (w : ℕ → A),\n    ∃ v : A → ℕ, ∀ n : ℕ,\n      PSSValuation.additiveComplexity w v n = PSSValuation.abelianComplexity w n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d346b3f3ee1e67534108b438e5fd1d143726d919",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the general affirmative assertion as a single Lean proposition. It counts Parikh vectors and natural weighted sums on the same sets of contiguous factors and makes the choice of one valuation precede the quantifier over lengths.",
+      "credit": "Pierre Popoli, Jeffrey Shallit and Manon Stipulanti posed Question 31 in Additive word complexity and Walnut in 2024 and proved the restricted results in Theorems 32 and 33. The general negative answer is credited separately to the fixed TrureTuring declaration PSSValuationRefutation.result.",
+      "motivation": "Abelian complexity records letter multiplicities, while additive complexity records the total of the assigned letter values. Question 31 asks whether those scalar totals can preserve the count of Parikh classes simultaneously at every length of a given infinite word.",
+      "statement": "Let $A$ be a finite alphabet and let $w:\\mathbb{N}\\to A$ be a one-sided infinite word. For each $n\\ge 0$, let $L_n(w)$ be the set of all contiguous length-$n$ factors of $w$.\n\nThe abelian complexity $\\rho_w^{\\mathrm{ab}}(n)$ is the number of distinct Parikh vectors $(|u|_a)_{a\\in A}$ of factors $u\\in L_n(w)$, where $|u|_a$ counts occurrences of the letter $a$. A valuation is a map $v:A\\to\\mathbb{N}$. Define the additive complexity under $v$ by\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\left|\\left\\{\\sum_{a\\in A}v(a)|u|_a:u\\in L_n(w)\\right\\}\\right|.$$\n\nIs it true that for every finite alphabet $A$ and every such word $w$, there exists a valuation $v:A\\to\\mathbb{N}$ satisfying\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\rho_w^{\\mathrm{ab}}(n)\\qquad\\text{for every }n\\ge 0?$$",
+      "title": "Popoli–Shallit–Stipulanti Question 31 on valuations preserving abelian complexity"
+    },
+    "zh": {
+      "contribution": "冻结目标用一个 Lean 命题表达原问题的肯定断言。两种复杂度分别计数由同一连续因子集合得到的 Parikh 向量和自然数权重总和，并要求所选的同一个赋值在所有长度上满足等式。",
+      "credit": "Pierre Popoli、Jeffrey Shallit 和 Manon Stipulanti 在 2024 年的《Additive word complexity and Walnut》中提出问题 31，并给出定理 32 与 33 的特例。一般情形的否证归于固定版本的 TrureTuring 声明 PSSValuationRefutation.result。",
+      "motivation": "阿贝尔复杂度记录字母的出现次数，加法复杂度记录赋值后各字母的权重总和。问题 31 询问，能否对给定无限词选取一个赋值，让权重总和在每个因子长度上都保留不同 Parikh 向量的个数。",
+      "statement": "设 $A$ 为有限字母表，$w:\\mathbb{N}\\to A$ 为单侧无限词。对于每个 $n\\ge 0$，记 $L_n(w)$ 为 $w$ 的所有长度为 $n$ 的连续因子构成的集合。\n\n阿贝尔复杂度 $\\rho_w^{\\mathrm{ab}}(n)$ 是因子 $u\\in L_n(w)$ 的不同 Parikh 向量 $(|u|_a)_{a\\in A}$ 的个数，其中 $|u|_a$ 表示字母 $a$ 在 $u$ 中出现的次数。一个赋值是映射 $v:A\\to\\mathbb{N}$。定义在赋值 $v$ 下的加法复杂度为\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\left|\\left\\{\\sum_{a\\in A}v(a)|u|_a:u\\in L_n(w)\\right\\}\\right|.$$\n\n是否对任意有限字母表 $A$ 及其上的任意这样的无限词 $w$，都存在一个赋值 $v:A\\to\\mathbb{N}$，使得\n$$\\rho_{w,v}^{\\mathrm{add}}(n)=\\rho_w^{\\mathrm{ab}}(n)\\qquad\\text{对所有 }n\\ge 0?$$",
+      "title": "Popoli–Shallit–Stipulanti 关于保持阿贝尔复杂度的赋值问题 31"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004153-9A17-PSSValuationQuestion31",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the unique empty factor contributes the zero Parikh vector and the sum zero, making both counts one. An empty alphabet supplies no infinite word. A singleton alphabet admits constant words and the equality is automatic for them.",
+    "correspondence": {
+      "conclusion": "For each finite alphabet and each word on it, the proposition requires a single natural valuation making the two complexity functions agree at each natural length.",
+      "correspondence": "wordFactorSet filters all finite length-n words for occurrence at some start. Its images under Parikh counting and weighted summation have the two cardinalities compared by wishpool_target_prop.",
+      "definitions": "The introduction, Definitions 1 and 3, and §2 define the contiguous factors, original-letter Parikh classes and additive equivalence. The valuation paragraph of §5 provides the natural letter weights.",
+      "hypotheses": "The alphabet is finite and the word is infinite and indexed from zero. Natural-valued maps may take zero and assign equal values. The question imposes no special word class.",
+      "reviewer": "site-review-E1H0LZ0YQLWVAzMPOqUC-By3kns9Mj7h1fg9em5NLcc",
+      "scope": "This is the whole of Question 31. Theorems 32 and 33 are credited as restricted affirmative results, and the frozen target is the affirmative assertion to which the fixed general disproof applies.",
+      "source_statement": "Question 31 in §5, p. 15, asks whether an alphabet valuation can make the additive complexity of a given sequence equal to its abelian complexity."
+    },
+    "dependencies": "The frozen definitions use Mathlib's finite types, finite sets, finite lists and natural arithmetic. The separately cited proof depends on the pinned TrureTuring result and preserves the target's binder order and factor definitions.",
+    "domains": "A is a finite Type with a Fintype instance, w is a map from natural indices, and v assigns a natural value to each letter. Factors are functions on Fin n converted to finite lists for the counts.",
+    "nonvacuity": "Finite alphabets with letters admit infinite words, and each word supplies factors at every natural length. Length-one factors already distinguish the original letters that occur.",
+    "preparer": "site-publication-d346b3f3ee1e67534108b438e5fd1d143726d919",
+    "reviewer": "site-review-E1H0LZ0YQLWVAzMPOqUC-By3kns9Mj7h1fg9em5NLcc",
+    "source_sha256": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4",
+    "target_digest": "ba87deecb1669e0526ca406609e9c5d39ffe7232e78f45c3c5c8b3058b5cf47e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pierre Popoli",
+      "Jeffrey Shallit",
+      "Manon Stipulanti"
+    ],
+    "locator": "§5, Question 31, p. 15 (PDF and printed page), including the preceding definition of a valuation. The definitions of abelian equivalence, additive complexity, Parikh vectors and contiguous factors are on pp. 1–3 (Definition 1, Definition 3 and §2).",
+    "path": "README.md",
+    "prior_credit": "Popoli, Shallit and Stipulanti posed Question 31. Their Theorems 32 and 33 establish restricted affirmative results. The cited fixed TrureTuring declaration proves the negation of the general assertion in Question 31.",
+    "revision": "d346b3f3ee1e67534108b438e5fd1d143726d919",
+    "sha256": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4"
+  },
+  "source_digest": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4",
+  "sources": {
+    "README.md": {
+      "sha256": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Fintype.Pigeonhole\nimport Mathlib.Tactic\nimport Mathlib.Logic.Equiv.List\nimport Mathlib.Data.List.GetD\nimport Mathlib.Data.List.OfFn\n\n/- Definitions follow TrureTuring's MorseHedlund.lean and PSSValuationRefutation.lean\n   at b253d330cf4d798996da941c53ba792e34f46e40. -/\n\n/-- The length-n factor starting at position i. -/\ndef PSSValuation.wordFactor {A : Type*} (x : Nat → A) (n i : Nat) : Fin n → A :=\n  fun k => x (i + k)\n\n/-- All contiguous length-n factors of the infinite word. -/\nnoncomputable def PSSValuation.wordFactorSet {A : Type*} [Fintype A]\n    (x : Nat → A) (n : Nat) : Finset (Fin n → A) := by\n  classical\n  exact Finset.univ.filter fun w => exists i, w = PSSValuation.wordFactor x n i\n\n/-- Counts of letters in a finite word. -/\nnoncomputable def PSSValuation.parikh {A : Type*} (u : List A) : A → ℕ := by\n  classical\n  exact fun a => u.count a\n\n/-- Parikh vectors of contiguous length-n factors. -/\nnoncomputable def PSSValuation.parikhSet {A : Type*} [Fintype A] (w : ℕ → A) (n : ℕ) :\n    Finset (A → ℕ) := by\n  classical\n  exact (PSSValuation.wordFactorSet w n).image (fun u => PSSValuation.parikh (List.ofFn u))\n\n/-- Abelian complexity on the original alphabet. -/\nnoncomputable def PSSValuation.abelianComplexity {A : Type*} [Fintype A]\n    (w : ℕ → A) (n : ℕ) : ℕ :=\n  (PSSValuation.parikhSet w n).card\n\n/-- Natural sums of contiguous length-n factors under v. -/\nnoncomputable def PSSValuation.sumSet {A : Type*} [Fintype A]\n    (w : ℕ → A) (v : A → ℕ) (n : ℕ) : Finset ℕ := by\n  classical\n  exact (PSSValuation.wordFactorSet w n).image (fun u => ((List.ofFn u).map v).sum)\n\n/-- Additive complexity with natural letter weights. -/\nnoncomputable def PSSValuation.additiveComplexity {A : Type*} [Fintype A]\n    (w : ℕ → A) (v : A → ℕ) (n : ℕ) : ℕ :=\n  (PSSValuation.sumSet w v n).card\n\n/-- Popoli–Shallit–Stipulanti, Question 31. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] (w : ℕ → A),\n    ∃ v : A → ℕ, ∀ n : ℕ,\n      PSSValuation.additiveComplexity w v n = PSSValuation.abelianComplexity w n\n",
+    "state": "preparing",
+    "target_digest": "ba87deecb1669e0526ca406609e9c5d39ffe7232e78f45c3c5c8b3058b5cf47e"
+  },
+  "target_id": "proposition"
+}

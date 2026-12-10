@@ -24,6 +24,30 @@
           "value": "该问题询问能否用字母的标量权重保留给定无限词在每个因子长度上的全部不同 Parikh 等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the unique empty factor contributes the zero Parikh vector and the sum zero, making both counts one. An empty alphabet supplies no infinite word. A singleton alphabet admits constant words and the equality is automatic for them.",
+        "correspondence": {
+          "conclusion": "For each finite alphabet and each word on it, the proposition requires a single natural valuation making the two complexity functions agree at each natural length.",
+          "correspondence": "wordFactorSet filters all finite length-n words for occurrence at some start. Its images under Parikh counting and weighted summation have the two cardinalities compared by wishpool_target_prop.",
+          "definitions": "The introduction, Definitions 1 and 3, and §2 define the contiguous factors, original-letter Parikh classes and additive equivalence. The valuation paragraph of §5 provides the natural letter weights.",
+          "hypotheses": "The alphabet is finite and the word is infinite and indexed from zero. Natural-valued maps may take zero and assign equal values. The question imposes no special word class.",
+          "reviewer": "site-review-E1H0LZ0YQLWVAzMPOqUC-By3kns9Mj7h1fg9em5NLcc",
+          "scope": "This is the whole of Question 31. Theorems 32 and 33 are credited as restricted affirmative results, and the frozen target is the affirmative assertion to which the fixed general disproof applies.",
+          "source_statement": "Question 31 in §5, p. 15, asks whether an alphabet valuation can make the additive complexity of a given sequence equal to its abelian complexity."
+        },
+        "dependencies": "The frozen definitions use Mathlib's finite types, finite sets, finite lists and natural arithmetic. The separately cited proof depends on the pinned TrureTuring result and preserves the target's binder order and factor definitions.",
+        "domains": "A is a finite Type with a Fintype instance, w is a map from natural indices, and v assigns a natural value to each letter. Factors are functions on Fin n converted to finite lists for the counts.",
+        "evidence": {
+          "audit_sha256": "f16f6ac680d8b661161af8b36d2983bfe2587fed6bc313c74ff886d93e42c977",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad2c60d109268b40b3dbdddb2918f0813d899382f54bd16cec1f16fc7f776e82"
+        },
+        "nonvacuity": "Finite alphabets with letters admit infinite words, and each word supplies factors at every natural length. Length-one factors already distinguish the original letters that occur.",
+        "preparer": "site-publication-d346b3f3ee1e67534108b438e5fd1d143726d919",
+        "reviewer": "site-review-E1H0LZ0YQLWVAzMPOqUC-By3kns9Mj7h1fg9em5NLcc",
+        "source_sha256": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4",
+        "target_digest": "ba87deecb1669e0526ca406609e9c5d39ffe7232e78f45c3c5c8b3058b5cf47e"
+      },
       "source": {
         "authors": [
           "Pierre Popoli",
@@ -36,7 +60,7 @@
         "revision": "d346b3f3ee1e67534108b438e5fd1d143726d919",
         "sha256": "94a08c0f04cbd7b94ad3e152edd2af8939d5b5b58628b711ead36bd24e7e4db4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba87deecb1669e0526ca406609e9c5d39ffe7232e78f45c3c5c8b3058b5cf47e"
     }
   }
